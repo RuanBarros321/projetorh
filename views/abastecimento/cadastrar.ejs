@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <%- include("../partials/cabecalho.ejs") %>
+    <link rel="stylesheet" href="/css/style.css">
+    
+</head>
+<body>
+    <div class="container">
+    <form id="fr" action="<%= abastecimento._id ? "/abastecimentos/atualizar":"/abastecimentos" %>" method="post"> 
+        <input type="hidden" name="_id" value="<%= abastecimento._id %>">
+        
+       <label class="form-label">Frentista:</label> 
+        <input class="form-control" type="text " name="frentista" required value="<%= abastecimento.frentista %>"><br><br>
+
+        <label >Escolha o combustível:</label>
+        <select name="combustivel" id="combustivel" required  >
+            <option value="">--Selecione o combustível--</option>
+            <option value="Gasolina" <%= abastecimento.combustivel=="Gasolina"?"selected":"" %>>Gasolina</option>
+            <option value="Gasolina aditivada" <%= abastecimento.combustivel=="Gasolina aditivada"?"selected":"" %> >Gasolina aditivada</option>
+            <option value="Diesel" <%= abastecimento.combustivel=="Diesel"?"selected":"" %>>Diesel</option>
+            <option value="Etanol" <%= abastecimento.combustivel=="Etanol"?"selected":"" %>>Etanol</option>
+        </select><br><br>
+           
+            
+
+        <label class="form-label">Valor:</label> 
+        <input  class="form-control" type="text" name="valor" required value="<%= abastecimento.valor %>"><br><br>
+
+        <label >Escolha a forma de pagamento:</label>
+        <select name="pagamento" id="pagamento" required >
+            <option value="">--Selecione a forma de pagamento--</option>
+            <option value="Dinheiro" <%= abastecimento.pagamento=="Dinheiro"?"selected":"" %>>Dinheiro</option>
+            <option value="Pix" <%= abastecimento.pagamento=="Pix"?"selected":"" %>>Pix</option>
+            <optgroup label="Cartão">
+                <option value="Crédito" <%= abastecimento.pagamento=="Crédito"?"selected":"" %>>Crédito</option>
+                <option value="Débito" <%= abastecimento.pagamento=="Débito"?"selected":"" %>>Débito</option>
+            </optgroup>
+            
+
+        </select><br><br>
+
+        <button id="bt" type="submit" class="btn btn-success" style="width: 300px;">Salvar</button>
+
+        <a href="/" class="btn btn-primary" style="width: 300px;">Voltar</a>
+    
+    </form>
+   
+</div>
+    
+
+    <%- include("../partials/rodape.ejs") %>
+</body>
+</html>

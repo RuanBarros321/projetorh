@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <%- include("../partials/cabecalho.ejs") %>
+    <link rel="stylesheet" href="/css/style.css">
+    
+</head>
+<body>
+    <div class="container">
+        <form id="fr" action="<%= usuario._id ? "/usuarios/atualizar":"/usuarios" %>" method="post"> 
+            <input type="hidden" name="_id" value="<%= usuario._id %>">
+        
+       <label class="form-label">Nome:</label> 
+        <input class="form-control" type="text " name="nome" required value="<%= usuario.nome %>"><br><br>
+
+        <label class="form-label">e-mail:</label> 
+        <input  class="form-control" type="email" name="email" required  value="<%= usuario.email %>"><br><br>
+
+        <label class="form-label">Senha:</label> 
+        <input  class="form-control" type="password" name="senha" required  ><br><br>
+        
+
+        <button id="bt" type="submit" class="btn btn-success" style="width: 300px;">Salvar</button>
+
+        <a href="/" class="btn btn-primary" style="width: 300px;">Voltar</a><br><br>
+        <p> Se você não fez login- <a href="/usuarios/login">faça o login aqui</a>
+    
+    </form>
+   
+</div>
+    
+
+    <%- include("../partials/rodape.ejs") %>
+</body>
+</html>

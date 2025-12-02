@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Frentistas</title>
+    <%- include("../partials/cabecalho.ejs") %>
+    <link rel="stylesheet" href="/css/style.css">
+  
+
+</head>
+<body>
+    <div class="container">
+    <%if (status==1) {%>
+        <div class="alert alert-success alert-dismissible">
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            Cadastrado com <b>sucesso.</b>
+            </div>
+   <% }%><br>
+   
+   <div class="container">
+    <%if (status==2) {%>
+        <div class="alert alert-danger alert-dismissible">
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            Excluido com <b>sucesso.</b>
+            </div>
+            
+   <% }%><br>
+
+   <a href="/frentistas/cadastrar" class="btn btn-success" style="width: 300px;">Cadastrar Frentista</a> 
+   <br><br>
+    <h2>Relatório de Frentistas</h2>
+    <table class="table  table-striped ">
+        <tr>
+          <th>Matrícula</th>
+          <th>Nome</th>
+          <th>Cpf</th>
+          <th>Turno</th>
+          <th>Detalhar</th>
+          <th>Atualizar</th>
+          <th>Excluir</th>
+       </tr>
+
+    <% frentistas.forEach(frentista => {%>
+
+    
+        <tr>
+            <td><%= frentista.matricula %></td>
+            <td><%= frentista.nome %></td>
+            <td><%= frentista.cpf %></td>
+            <td><%= frentista.turno %></td>
+            <td><a href="/frentistas/<%= frentista.matricula %>" class="btn btn-info">Detalhar</a> </td>
+            <td><a href="/frentistas/atualizar/<%= frentista.matricula %>" class="btn btn-warning">Atualizar</a> </td>
+            <td><a href="/frentistas/excluir/<%= frentista.matricula %>" class="btn btn-danger">Excluir</a> </td>
+        </tr>
+    
+    <%}); %>
+    </table>
+    <br><br>
+
+    <a href="/" class="btn btn-primary" style="width: 300px;">Voltar</a>
+</div>
+
+    <%- include("../partials/rodape.ejs") %>
+    
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <%- include("../partials/cabecalho.ejs") %>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h2>Detalhes do Frentista</h2><br>
+    <div class="container">
+
+    <% if(frentista != null) { %>
+    <div>
+        <b>Matrícula:</b> <%= frentista.matricula %>
+    </div>
+    <div>
+        <b> Nome:</b> <%= frentista.nome %>
+    </div>
+    <div>
+        <b>Cpf:</b>  <%= frentista.cpf %>
+    </div>
+    <div>
+        <b>Turno:</b>  <%= frentista.turno %>
+    </div>
+    <% } else { %>
+        <h3 style="color: red;"> Frentista não encontrado!</h3>
+
+        <% } %>  <br>
+        <a href="/frentistas" class="btn btn-primary" style="width: 300px;">Voltar</a>
+
+    </div>
+
+        <%- include("../partials/rodape.ejs") %>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <%- include("../partials/cabecalho.ejs") %>
+    <link rel="stylesheet" href="/css/style.css">
+    
+</head>
+<body>
+    <div class="container">
+        <form id="fr" action="<%= frentista._id ? "/frentistas/atualizar":"/frentistas" %>" method="post"> 
+            <input type="hidden" name="_id" value="<%= frentista._id %>">
+        
+       <label class="form-label">Matrícula:</label> 
+        <input class="form-control" type="text " name="matricula" required value="<%= frentista.matricula %>"><br><br>
+
+        <label class="form-label">Nome:</label> 
+        <input  class="form-control" type="text" name="nome" required  value="<%= frentista.nome %>"><br><br>
+
+        <label class="form-label">CPF:</label> 
+        <input  class="form-control" type="text" name="cpf" required  value="<%= frentista.cpf %>"><br><br>
+        <label >Escolha um turno:</label>
+        <select name="turno" id="turno" required>
+            <option value="" >--Selecione um turno--</option>
+            <option value="Manhã"  <%= frentista.turno=="Manhã"?"selected":"" %>>Manhã</option>
+            <option value="Tarde"  <%= frentista.turno=="Tarde"?"selected":"" %> >Tarde</option>
+            <option value="Noite"  <%= frentista.turno=="Noite"?"selected":"" %>>Noite</option>
+        </select><br><br>
+
+        <button id="bt" type="submit" class="btn btn-success" style="width: 300px;">Salvar</button>
+
+        <a href="/" class="btn btn-primary" style="width: 300px;">Voltar</a>
+    
+    </form>
+   
+</div>
+    
+
+    <%- include("../partials/rodape.ejs") %>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <%- include("../partials/cabecalhosem.ejs") %>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <%if (status==1) {%>
+            <div class="alert alert-danger alert-dismissible">
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                 <b>Senha e/ou E-mail incorretos.</b>
+                </div>
+                
+       <% }%><br>
+       
+        <form action="/usuarios/login" method="post">
+           
+
+    
+        <label class="form-label">e-mail:</label> 
+        <input  class="form-control" type="email" name="email" required><br><br>
+
+        <label class="form-label">Senha:</label> 
+        <input  class="form-control" type="password" name="senha" required  ><br><br>
+
+        <button id="bt" type="submit" class="btn btn-success" style="width: 300px;">Salvar</button>
+        <a href="/" class="btn btn-primary" style="width: 300px;">Voltar</a><br><br>
+        <p> Se você não é cadastrado- <a href="/usuarios/cadastrar">cadastra-se aqui</a>
+
+        </p>
+        
+
+    </form>
+    </div>
+    <%- include("../partials/rodape.ejs") %>
+</body>
+</html>

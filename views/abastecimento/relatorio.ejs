@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Abastecimento</title>
+    <%- include("../partials/cabecalho.ejs") %>
+    <link rel="stylesheet" href="/css/style.css">
+  
+
+</head>
+<body>
+    <div class="container">
+    <%if (status==1) {%>
+        <div class="alert alert-success alert-dismissible">
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            Cadastrado com <b>sucesso.</b>
+            </div>
+            
+   <% }%><br>
+
+   <div class="container">
+    <%if (status==2) {%>
+        <div class="alert alert-danger alert-dismissible">
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            Excluido com <b>sucesso.</b>
+            </div>
+            
+   <% }%><br>
+   
+   <a href="/abastecimentos/cadastrar" class="btn btn-success" style="width: 300px;">Cadastrar Abastecimento</a> 
+   <br><br>
+    <h2>Relatório de Abastecimentos</h2>
+    <table class="table  table-striped ">
+        <tr>
+          <th>Frentista</th>
+          <th>Combustível</th>
+          <th>Valor</th>
+          <th>Pagamento</th>
+          <th>Detalhar</th>
+          <th>Atualizar</th>
+          <th>Excluir</th>
+       </tr>
+
+    <% abastecimentos.forEach(abastecimentos => {%>
+
+    
+        <tr>
+            <td><%= abastecimentos.frentista %></td>
+            <td><%= abastecimentos.combustivel %></td>
+            <td><%= abastecimentos.valor %></td>
+            <td><%= abastecimentos.pagamento %></td>
+            <td><a href="/abastecimentos/<%= abastecimentos._id %>" class="btn btn-info">Detalhar</a> </td>
+            <td><a href="/abastecimentos/atualizar/<%= abastecimentos._id %>" class="btn btn-warning">Atualizar</a> </td>
+            <td><a class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modal<%= abastecimentos._id %>">Excluir</a> </td>
+            
+        </tr>
+        <!-- Modal -->
+      <div class="modal fade" id="modal<%= abastecimentos._id %>" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h1 class="modal-title fs-5" id="exampleModalLabel">Excluir Abastecimento</h1>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <b>Deseja excluir Abastecimento</b>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+              <a  href="/abastecimentos/excluir/<%= abastecimentos._id %>" class="btn btn-primary">Continuar</a>
+            </div>
+          </div>
+        </div>
+      </div>
+        
+    
+    <%}); %>
+    </table>
+   
+      
+      
+    <a href="/" class="btn btn-primary" style="width: 300px;">Voltar</a>
+</div>
+
+    <%- include("../partials/rodape.ejs") %>
+    
+</body>
+</html>

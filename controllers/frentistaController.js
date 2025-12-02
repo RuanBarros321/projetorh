@@ -1,4 +1,4 @@
-const Frentista = require("../models/Frentista")
+const Frentista = require("../models/frentista")
 class FrentistaController{
     static async relatorio(req,res){
         const status=req.query.s;

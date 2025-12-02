@@ -3,6 +3,7 @@ const app= express();
 app.set("view engine","ejs");
 app.use(express.urlencoded({extended:true}));
 app.use(express.static("public"));
+require('dotenv/config');
 const session = require("express-session")
 app.use(session({
   secret: 'ifpe',
@@ -11,7 +12,7 @@ app.use(session({
   
   }));
 const mongoose= require("mongoose");
-mongoose.connect("mongodb+srv://rxdmb:ruan.2.00@cluster0.crymzql.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0");
+mongoose.connect(process.env.MONGO_URI);
 
 
 
@@ -43,6 +44,8 @@ app.use(function(req, res){
   res.status(404).render("erro");
 });
 
-app.listen("999", function(){
-    console.log("Rodando");
-});
+app.listen(process.env.PORT, function(){
+  console.log("Servidor iniciado");
+  
+  });
+

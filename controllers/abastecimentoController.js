@@ -1,4 +1,4 @@
-const Abastecimento = require("../models/Abastecimento")
+const Abastecimento = require("../models/abastecimento")
 class AbastecimentoController{
     static async relatorio(req,res){
         const status=req.query.s;

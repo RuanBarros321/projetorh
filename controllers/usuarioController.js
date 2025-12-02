@@ -1,6 +1,6 @@
 
 const bcryptjs = require ("bcryptjs");
-const Usuario = require("../models/Usuario")
+const Usuario = require("../models/usuario")
 class UsuarioController{
     static async relatorio(req,res){
         const status=req.query.s;

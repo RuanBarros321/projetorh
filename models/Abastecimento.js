@@ -1,5 +1,5 @@
 const mongoose = require("mongoose");
-const Frentista = require("./Frentista");
+const Frentista = require("./frentista");
 const Schema = mongoose.Schema;
 
 const AbastecimentoSchema= new Schema({
